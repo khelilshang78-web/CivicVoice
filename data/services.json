@@ -1,0 +1,232 @@
+{
+  "schema_version": 1,
+  "retrieved_at": "2026-12-10",
+  "scope_note": "本知识库只覆盖四个证件办理导航条目。内容是基于官方页面的人工摘要，不是完整政策，也不构成资格审批。",
+  "scope_note_en": "This knowledge base covers four document-service navigation entries. These are human-written summaries of official pages, not complete policies or eligibility decisions.",
+  "fallbacks": {
+    "hk": {
+      "label": "香港政府一站通",
+      "label_en": "GovHK",
+      "url": "https://www.gov.hk/tc/residents/"
+    },
+    "mainland": {
+      "label": "中国政府网政务服务",
+      "label_en": "Chinese Government Services",
+      "url": "https://www.gov.cn/fuwu/"
+    }
+  },
+  "services": [
+    {
+      "id": "hk_id_card",
+      "region": "hk",
+      "region_label": "香港",
+      "region_label_en": "Hong Kong",
+      "name": "香港身份证登记／换领／补领",
+      "name_en": "Hong Kong identity card registration, renewal or replacement",
+      "agency": "香港特别行政区政府入境事务处",
+      "agency_en": "Immigration Department, HKSAR Government",
+      "official_url": "https://www.immd.gov.hk/hkt/services/hkid/reg_replace.html",
+      "official_updated": "2026-03-23",
+      "summary": "遗失、毁灭、损坏或污损香港身份证，可向入境事务处人事登记处申请补领；首次登记、年龄对应文件、电子表格及自助服务资格须按官方页面核对。",
+      "summary_en": "If a Hong Kong identity card is lost, destroyed, damaged, or defaced, apply for a replacement at a Registration of Persons Office. Check first-time registration, age-specific documents, electronic forms, and self-service eligibility on official pages.",
+      "navigation": [
+        "先分清首次登记、到期／指定换领，以及遗失或损坏补领。",
+        "按年龄和申请情形查阅官方所需文件，使用官方预约及电子表格入口。",
+        "如有紧急需要，直接向人事登记处查询协助；本 demo 不判断资格或作出预约。"
+      ],
+      "navigation_en": [
+        "Distinguish first registration, scheduled renewal, and replacement for loss or damage.",
+        "Check the documents for your age and application type, then use the official booking and electronic form services.",
+        "For urgent needs, ask a Registration of Persons Office for help. This demo does not assess eligibility or make bookings."
+      ],
+      "strong_triggers": ["香港身份證", "香港身份证", "香港身分證", "hkid", "hong kong identity card", "hong kong id"],
+      "generic_triggers": ["身份證", "身份证", "身分證", "identity card", "id card"],
+      "required_slots": ["document_state", "location"],
+      "evidence": [
+        {
+          "id": "hk-id-main",
+          "title": "登记或补领香港身份证",
+          "title_en": "Register or replace a Hong Kong identity card",
+          "text": "官方页面提供首次登记、换领及补领的分类、申请手续和文件要求。",
+          "text_en": "The official page explains first registration, renewal and replacement categories, procedures, and required documents.",
+          "url": "https://www.immd.gov.hk/hkt/services/hkid/reg_replace.html",
+          "updated": "2026-03-23"
+        },
+        {
+          "id": "hk-id-booking",
+          "title": "网上预约申领身份证",
+          "title_en": "Book an identity card application online",
+          "text": "官方预约页列出适用申请类别及人事登记处服务信息。",
+          "text_en": "The official booking page lists eligible application types and Registration of Persons Office information.",
+          "url": "https://www.gov.hk/icbooking",
+          "updated": "2026-01-05"
+        }
+      ],
+      "similar_case": {
+        "label": "虚构类似案例，不是当前用户事实",
+        "label_en": "Fictional similar case, not a fact about the current user",
+        "text": "虚构用户在香港遗失香港身份证，先确认补领类别，再查看官方预约和文件要求。",
+        "text_en": "A fictional user loses a Hong Kong identity card in Hong Kong, checks the replacement category, then reviews official booking and document requirements."
+      }
+    },
+    {
+      "id": "hk_passport",
+      "region": "hk",
+      "region_label": "香港",
+      "region_label_en": "Hong Kong",
+      "name": "香港特别行政区护照申请",
+      "name_en": "Hong Kong Special Administrative Region passport application",
+      "agency": "香港特别行政区政府入境事务处",
+      "agency_en": "Immigration Department, HKSAR Government",
+      "official_url": "https://www.immd.gov.hk/hkt/service/travel_document/apply_for_hksar_passport.html",
+      "official_updated": "2026-08-18",
+      "summary": "官方列出申请资格包括中国公民、香港永久性居民，以及持有有效香港永久性居民身份证。首次申请、换领、遗失或损毁、身处香港或海外的办理路径可能不同。",
+      "summary_en": "Official eligibility criteria are Chinese citizenship, Hong Kong permanent residency, and a valid Hong Kong permanent identity card. First applications, renewals, replacements, and applications inside or outside Hong Kong follow different paths.",
+      "navigation": [
+        "先核对官方三项基本资格；本 demo 只展示用户自述，不验证身份或批准申请。",
+        "确认首次申请／换领／遗失或损毁，以及身处香港、内地或海外，再选官方对应路径。",
+        "网上申请并非适用于所有换领情形，遗失、损毁或更改个人资料等须查看官方例外说明。"
+      ],
+      "navigation_en": [
+        "Check the three basic eligibility criteria. This demo records self-reported information only and does not verify identity or approve applications.",
+        "Identify first application, renewal, replacement for loss or damage, and whether the applicant is in Hong Kong, the mainland, or overseas.",
+        "Online application does not cover every renewal case. Check official exceptions for loss, damage, or changes to personal details."
+      ],
+      "strong_triggers": ["香港特區護照", "香港特区护照", "特區護照", "特区护照", "hksar passport", "hksar", "香港護照", "香港护照", "hong kong passport"],
+      "generic_triggers": ["護照", "护照", "passport"],
+      "required_slots": ["document_state", "eligibility", "location"],
+      "evidence": [
+        {
+          "id": "hk-passport-main",
+          "title": "申请香港特别行政区护照",
+          "title_en": "Apply for a Hong Kong Special Administrative Region passport",
+          "text": "官方资格包括中国公民、香港永久性居民，并持有有效香港永久性居民身份证。",
+          "text_en": "Official criteria are Chinese citizenship, Hong Kong permanent residency, and a valid Hong Kong permanent identity card.",
+          "url": "https://www.immd.gov.hk/hkt/service/travel_document/apply_for_hksar_passport.html",
+          "updated": "2026-08-18"
+        },
+        {
+          "id": "hk-passport-online",
+          "title": "网上申请香港特别行政区护照",
+          "title_en": "Apply for a Hong Kong Special Administrative Region passport online",
+          "text": "官方网上申请页说明适用条件，以及遗失、损毁或更改资料等换领情形的例外。",
+          "text_en": "The official online application page explains eligibility and exceptions for loss, damage, or changes to personal details.",
+          "url": "https://www.gov.hk/sc/residents/immigration/traveldoc/hksarpassport/applyhkpassport.htm",
+          "updated": "2026-03-31"
+        }
+      ],
+      "similar_case": {
+        "label": "虚构类似案例，不是当前用户事实",
+        "label_en": "Fictional similar case, not a fact about the current user",
+        "text": "虚构用户在海外发现特区护照即将到期，先核对资格与海外申请路径，而不是套用香港本地流程。",
+        "text_en": "A fictional user overseas finds that an HKSAR passport is expiring and checks eligibility and overseas procedures instead of using the local Hong Kong path."
+      }
+    },
+    {
+      "id": "mainland_id_card",
+      "region": "mainland",
+      "region_label": "中国内地",
+      "region_label_en": "Mainland China",
+      "name": "内地居民身份证申领／换领／补领",
+      "name_en": "Mainland resident identity card application, renewal or replacement",
+      "agency": "受理地公安机关户政部门",
+      "agency_en": "Household registration office of the local public security authority",
+      "official_url": "https://www.gov.cn/fuwu/2017-02/16/content_5136867.htm",
+      "official_updated": "2017-02-16",
+      "summary": "居民身份证换领、补领及异地受理安排持续完善，但首次申领、特殊情形、所需材料、办理渠道和时限仍须由受理地公安机关确认。",
+      "summary_en": "Renewal, replacement, and cross-region processing of resident identity cards continue to improve. First applications, special cases, required documents, channels, and processing times must be confirmed with the accepting public security authority.",
+      "navigation": [
+        "先确认首次申领、到期换领、损坏换领或遗失补领，以及实际办理城市。",
+        "向受理地公安派出所或政务服务中心核对材料；异地办理不能直接套用户籍地清单。",
+        "如领取、换领或补领期间急需用证，可向受理机关询问临时居民身份证安排。"
+      ],
+      "navigation_en": [
+        "Identify first application, expiry renewal, replacement for damage, or replacement for loss, plus the city of application.",
+        "Check required documents with the accepting police station or government service centre; cross-region requirements may differ from household-registration requirements.",
+        "If an identity card is urgently needed during application, renewal, or replacement, ask about temporary identity card arrangements."
+      ],
+      "strong_triggers": ["居民身份證", "居民身份证", "內地身份證", "内地身份证", "大陸身份證", "大陆身份证", "二代證", "二代证", "resident identity card", "mainland identity card"],
+      "generic_triggers": ["身份證", "身份证", "身分證", "identity card", "id card"],
+      "required_slots": ["document_state", "location"],
+      "evidence": [
+        {
+          "id": "mainland-id-main",
+          "title": "申领、换领、补领身份证程序说明",
+          "title_en": "Resident identity card application, renewal and replacement procedures",
+          "text": "中国政府网汇总身份证申领、换领、补领及异地受理的基本信息；具体执行须核对办理地要求。",
+          "text_en": "The Chinese government website summarises basic application, renewal, replacement, and cross-region procedures. Confirm local implementation requirements.",
+          "url": "https://www.gov.cn/fuwu/2017-02/16/content_5136867.htm",
+          "updated": "2017-02-16"
+        },
+        {
+          "id": "mainland-id-cross-region",
+          "title": "居民身份证异地受理进展",
+          "title_en": "Progress on cross-region resident identity card processing",
+          "text": "中国政府网 2024 年部门动态说明居民身份证异地受理、挂失申报和丢失招领制度的实施情况。",
+          "text_en": "A 2024 Chinese government department update describes cross-region acceptance, loss reporting, and lost-and-found procedures for resident identity cards.",
+          "url": "https://www.gov.cn/lianbo/bumen/202405/content_6953810.htm",
+          "updated": "2024-05-27"
+        }
+      ],
+      "similar_case": {
+        "label": "虚构类似案例，不是当前用户事实",
+        "label_en": "Fictional similar case, not a fact about the current user",
+        "text": "虚构用户在广州遗失居民身份证，先区分异地补领与户籍地办理，再向受理地公安机关核对材料。",
+        "text_en": "A fictional user loses a resident identity card in Guangzhou, distinguishes cross-region replacement from household-registration processing, then checks documents with the accepting authority."
+      }
+    },
+    {
+      "id": "mainland_passport",
+      "region": "mainland",
+      "region_label": "中国内地",
+      "region_label_en": "Mainland China",
+      "name": "内地普通护照签发／换发／补发",
+      "name_en": "Mainland ordinary passport issuance, renewal or replacement",
+      "agency": "国家移民管理局委托的县级以上公安机关出入境管理机构",
+      "agency_en": "Exit-entry administration of public security authorities at county level or above, commissioned by the National Immigration Administration",
+      "official_url": "https://www.nia.gov.cn/n741445/n741604/n741648/c816419/content.html",
+      "official_updated": "2019-09-14",
+      "summary": "官方服务指南列明首次申请、换发和补发条件。基本材料包括符合指引的照片、申请表和居民身份证；未成年人、登记备案国家工作人员、现役军人及换补发情形有额外要求。",
+      "summary_en": "The official guide lists conditions for first applications, renewals, and replacements. Basic documents include a compliant photo, application form, and resident identity card. Minors, registered state employees, active military personnel, and renewal or replacement cases have additional requirements.",
+      "navigation": [
+        "先确认首次申请、换发或损毁／遗失／被盗后的补发，以及实际受理机构。",
+        "核对照片、申请表、身份证及特殊身份或换补发情形所需材料。",
+        "线上换补发仅适用于符合最新试点条件的申请人；本 demo 不判断是否符合，须向国家移民管理局平台或受理机构核实。"
+      ],
+      "navigation_en": [
+        "Identify first application, renewal, replacement for damage, loss or theft, and the accepting authority.",
+        "Check photo, application form, identity card, and any additional documents for special status or replacement circumstances.",
+        "Online renewal or replacement is limited to applicants who meet current pilot conditions. Verify eligibility through the National Immigration Administration platform or accepting authority; this demo does not decide it."
+      ],
+      "strong_triggers": ["普通護照", "普通护照", "內地護照", "内地护照", "大陸護照", "大陆护照", "中國護照", "中国护照", "ordinary passport", "mainland passport", "chinese passport"],
+      "generic_triggers": ["護照", "护照", "passport"],
+      "required_slots": ["document_state", "location"],
+      "evidence": [
+        {
+          "id": "mainland-passport-main",
+          "title": "普通护照签发服务指南",
+          "title_en": "Ordinary passport issuance service guide",
+          "text": "官方指南列明受理机构、申请条件、材料、本人办理方式及换补发要求。",
+          "text_en": "The official guide lists accepting authorities, application conditions, documents, in-person procedures, and renewal or replacement requirements.",
+          "url": "https://www.nia.gov.cn/n741445/n741604/n741648/c816419/content.html",
+          "updated": "2019-09-14"
+        },
+        {
+          "id": "mainland-passport-online",
+          "title": "出入境证件全程网办试点扩围",
+          "title_en": "Expanded pilot for fully online exit-entry document services",
+          "text": "国家移民管理局公告说明自 2025-11-20 起扩大换补发出入境证件全程网办试点城市范围及适用条件。",
+          "text_en": "The National Immigration Administration announcement describes expanded pilot cities and eligibility for fully online renewal and replacement of exit-entry documents from 20 November 2025.",
+          "url": "https://www.nia.gov.cn/n794014/n794021/c1751080/content.html",
+          "updated": "2025-11-03"
+        }
+      ],
+      "similar_case": {
+        "label": "虚构类似案例，不是当前用户事实",
+        "label_en": "Fictional similar case, not a fact about the current user",
+        "text": "虚构用户首次在北京申请普通护照，先核对基本材料，再确认受理机构及是否存在特殊身份附加材料。",
+        "text_en": "A fictional first-time applicant in Beijing checks basic documents, then confirms the accepting authority and any additional documents required for special status."
+      }
+    }
+  ]
+}

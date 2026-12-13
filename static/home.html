@@ -1,0 +1,127 @@
+<!doctype html>
+<!-- impeccable-disable cream-palette: User explicitly selected the AIM and Wispr reference palettes. -->
+<!-- impeccable-disable overused-font: User explicitly selected the AIM and Wispr reference typography. -->
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="CivicVoice 粤语语音识别、可编辑转写与政务候选服务课程概念演示。">
+  <title data-i18n="home.title">CivicVoice · 粤语语音输入</title>
+  <link rel="icon" href="data:,">
+  <link rel="preload" href="/static/fonts/eb-garamond-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/static/home.css">
+  <script src="/static/i18n.js" defer></script>
+  <script src="/static/i18n-en.js" defer></script>
+  <script src="/static/i18n-yue.js" defer></script>
+  <script src="/static/home-i18n.js" defer></script>
+  <script src="/static/home.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#process" data-i18n="home.skip">跳到识别过程</a>
+  <div class="home-topline"><span data-i18n="home.local">课程概念演示 · 粤语语音识别</span><a href="/demo" data-i18n="home.try">进入演示</a></div>
+  <header class="home-header">
+    <a class="home-brand" href="/" aria-label="CivicVoice 首页" data-i18n-aria="home.brand">
+      <svg viewBox="0 0 42 42" aria-hidden="true"><path d="M7 23c5-9 10 9 15 0s10 9 14-1M7 14c5-9 10 9 15 0s10 9 14-1M7 32c5-9 10 9 15 0s10 9 14-1"/></svg>
+      <strong>CivicVoice</strong>
+    </a>
+    <nav aria-label="首页导航" data-i18n-aria="home.nav">
+      <a href="#home" data-i18n="home.overview">概览</a>
+      <a href="#process" data-i18n="home.process">识别过程</a>
+      <a href="#languages" data-i18n="home.languages">语言</a>
+    </nav>
+    <label class="home-language"><span class="sr-only" data-i18n="language.label">语言</span><select id="languageSelect" aria-label="语言" data-i18n-aria="language.label"><option value="zh-Hans">普通话</option><option value="yue">粵語</option><option value="en">English</option></select></label>
+    <a class="home-nav-cta" href="/demo" data-i18n="home.try">进入演示</a>
+  </header>
+
+  <main>
+    <section id="home" class="hero-slide" aria-labelledby="home-title" data-phase="idle">
+      <div class="hero-copy">
+        <h1 id="home-title"><span data-i18n="home.headlinePrimary">不必打字，</span><em data-i18n="home.headlineAccent">开口就好。</em></h1>
+        <p class="hero-subtitle" data-i18n="home.subtitle">粤语语音识别，附可编辑转写与官方来源。</p>
+        <a class="home-primary" href="/demo"><span data-i18n="home.try">进入演示</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4"/></svg></a>
+        <p class="hero-note" data-i18n="home.note">自托管模型 · 虚构情境动画</p>
+      </div>
+
+      <div class="voice-orbit" aria-hidden="true">
+        <svg viewBox="0 0 400 400">
+          <defs><path id="voice-orbit-path" d="M200 200m-153 0a153 153 0 1 1 306 0a153 153 0 1 1-306 0"/></defs>
+          <text><textPath id="orbitText" href="#voice-orbit-path">我唔見咗香港身份證，而家喺香港，應該點補領？我想知道去邊度辦，要帶咩文件。我唔見咗香港身份證，而家喺香港，應該點補領？</textPath></text>
+        </svg>
+      </div>
+      <div class="hero-cleanup"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 10 3 3 7-7"/></svg><span id="cleanupLabel" data-i18n="home.cleaning">语音转文字</span></div>
+      <div class="speech-ribbon" role="img" aria-label="虚构语音输入与转写动画" data-i18n-aria="home.voiceAria">
+        <div class="ribbon-track" aria-hidden="true">
+          <div class="ribbon-group"><span class="ribbon-text">我唔見咗香港身份證，而家喺香港，應該點補領？</span><span>·</span><span class="ribbon-text">我唔見咗香港身份證，而家喺香港，應該點補領？</span><span>·</span><span class="ribbon-text">我唔見咗香港身份證，而家喺香港，應該點補領？</span><span>·</span></div>
+          <div class="ribbon-group"><span class="ribbon-text">我唔見咗香港身份證，而家喺香港，應該點補領？</span><span>·</span><span class="ribbon-text">我唔見咗香港身份證，而家喺香港，應該點補領？</span><span>·</span><span class="ribbon-text">我唔見咗香港身份證，而家喺香港，應該點補領？</span><span>·</span></div>
+        </div>
+        <div class="wave-pill" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+      </div>
+      <div class="hero-clean-transcript">
+        <span data-i18n="home.transcriptLabel">转写文字</span>
+        <p id="demoTranscript"></p>
+        <strong id="demoCandidate"><span id="demoCandidateName"></span><small id="demoAgency"></small></strong>
+      </div>
+      <div class="speech-status">
+        <span id="speechStage" aria-live="polite" data-i18n="home.stageIdle">虚构语音查询</span>
+        <button id="animationToggle" class="text-button" type="button" data-i18n="demo.pause">暂停动画</button>
+        <button id="animationReplay" class="text-button" type="button" data-i18n="demo.replay">重播过程</button>
+      </div>
+    </section>
+
+    <section id="process" class="process-story home-slide" aria-labelledby="process-title" tabindex="-1">
+      <div class="process-intro">
+        <h2 id="process-title"><span data-i18n="home.processTitle">从一句话，</span><em data-i18n="home.processTitleAccent">到办事方向。</em></h2>
+        <p data-i18n="home.processBody">先核对转写，再从指定地区的公开政策资料中检索候选。</p>
+      </div>
+      <div class="process-pin">
+        <div class="process-tabs" role="tablist" aria-label="识别过程" data-i18n-aria="home.process">
+          <button id="processTab0" class="process-tab" type="button" role="tab" aria-selected="true" aria-controls="processPanel0" data-step="0"><span data-i18n="home.stepSpeak">语音输入</span><small data-i18n="home.stepSpeakNote">虚构粤语查询</small><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4"/></svg></button>
+          <button id="processTab1" class="process-tab" type="button" role="tab" aria-selected="false" aria-controls="processPanel1" data-step="1" tabindex="-1"><span data-i18n="home.stepReview">核对转写</span><small data-i18n="home.stepReviewNote">保留原文，由你确认</small><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4"/></svg></button>
+          <button id="processTab2" class="process-tab" type="button" role="tab" aria-selected="false" aria-controls="processPanel2" data-step="2" tabindex="-1"><span data-i18n="home.stepCandidate">候选服务</span><small data-i18n="home.stepCandidateNote">查看官方来源</small><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4"/></svg></button>
+        </div>
+        <div class="process-preview" data-step="0">
+          <div class="process-track">
+            <section id="processPanel0" class="process-panel" role="tabpanel" aria-labelledby="processTab0">
+              <span class="panel-label" data-i18n="home.panelAudio">虚构语音查询</span>
+              <div id="processWave" class="process-wave" aria-hidden="true"></div>
+              <p class="voice-raw"><span class="voice-filler" data-i18n="home.voiceFiller">嗯……</span><span id="processRaw">我唔見咗香港身份證，而家喺香港，應該點補領？</span></p>
+              <span class="process-footnote" data-i18n="home.fictionShort">虚构示例 · 非实时录音</span>
+            </section>
+            <section id="processPanel1" class="process-panel" role="tabpanel" aria-labelledby="processTab1">
+              <div class="editable-header"><span class="panel-label" data-i18n="home.transcriptLabel">转写文字</span><span class="review-check" data-i18n="home.reviewStatus">待你核对</span></div>
+              <h3 id="processTranscript">我唔見咗香港身份證，而家喺香港，應該點補領？</h3>
+              <span class="text-caret" aria-hidden="true"></span>
+              <p data-i18n="home.reviewNote">保留原文，不擅自补充事实。</p>
+            </section>
+            <section id="processPanel2" class="process-panel" role="tabpanel" aria-labelledby="processTab2">
+              <span class="panel-label" data-i18n="home.stepCandidate">候选服务</span>
+              <h3 id="processCandidateName">香港身份证登记／换领／补领</h3>
+              <p id="processAgency" class="process-agency">香港特别行政区政府入境事务处</p>
+              <dl class="context-facts"><div><dt data-i18n="home.observedFacts">本轮输入</dt><dd data-i18n="home.lostInHK">遗失 · 香港</dd></div></dl>
+              <p class="candidate-boundary" data-i18n="home.candidateBoundary">候选方向，不是审批结果。</p>
+              <a class="panel-link" href="/demo"><span data-i18n="home.inspectDemo">在演示中查看</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4"/></svg></a>
+            </section>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="languages" class="languages-slide home-slide" aria-labelledby="languages-title">
+      <div class="language-heading"><h2 id="languages-title" data-i18n="home.languageTitle">普通话、粤语、English。</h2><p data-i18n="home.languageBody">选择界面语言；语音识别独立判断输入语言。</p></div>
+      <div class="language-stage">
+        <div class="language-switches" aria-label="语言" data-i18n-aria="language.label"><button type="button" data-home-lang="zh-Hans" aria-pressed="true">普通话</button><button type="button" data-home-lang="yue" aria-pressed="false">粵語</button><button type="button" data-home-lang="en" aria-pressed="false">English</button></div>
+        <div class="language-preview" aria-live="polite"><strong id="languagePreviewTitle">普通话</strong><span id="languagePreviewCaption" data-i18n="home.mandarinCaption">简体界面 · 自动识别语音</span></div>
+      </div>
+    </section>
+
+    <section id="start" class="start-slide home-slide" aria-labelledby="start-title">
+      <div class="start-inner">
+        <h2 id="start-title" data-i18n="home.startTitle">进入演示</h2>
+        <p data-i18n="home.startBody">香港与内地 · 四项证件导航 · SenseVoiceSmall 模型</p>
+        <a class="start-link" href="/demo" aria-label="进入演示" data-i18n-aria="home.try"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 25 25 7M8 7h17v17"/></svg></a>
+      </div>
+    </section>
+  </main>
+  <footer class="home-footer"><strong>CivicVoice</strong><span data-i18n="home.footer">高中公共政策 × Tech 课程概念原型 · 非政府服务</span></footer>
+</body>
+</html>

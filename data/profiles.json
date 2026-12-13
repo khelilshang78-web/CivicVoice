@@ -1,0 +1,87 @@
+[
+  {
+    "id": "fictional_hk_adult",
+    "name": "虚构档案 A：香港成年用户",
+    "name_en": "Fictional profile A: adult user in Hong Kong",
+    "region": "hk",
+    "notice": "全部为演示虚构信息，不对应真实人物，也不会自动验证资格。",
+    "notice_en": "All details are fictional and do not correspond to a real person. Eligibility is not verified automatically.",
+    "facts": {
+      "location": "hk",
+      "age_group": "adult",
+      "eligibility": "self_declared_hk_passport_conditions"
+    },
+    "fact_labels": {
+      "location": "自述目前在香港",
+      "age_group": "自述已成年",
+      "eligibility": "自述符合特区护照三项基本条件（仍须官方核实）"
+    },
+    "fact_labels_en": {
+      "location": "Self-reported as currently in Hong Kong",
+      "age_group": "Self-reported as an adult",
+      "eligibility": "Self-reported as meeting all three HKSAR passport criteria (official verification required)"
+    },
+    "history": [
+      "虚构历史：曾查询香港身份证换领文件。",
+      "虚构历史：曾打开入境事务处官方护照页面。"
+    ],
+    "history_en": [
+      "Fictional history: previously checked Hong Kong identity card renewal documents.",
+      "Fictional history: previously opened the Immigration Department's official passport page."
+    ]
+  },
+  {
+    "id": "fictional_mainland_guangzhou",
+    "name": "虚构档案 B：广州成年用户",
+    "name_en": "Fictional profile B: adult user in Guangzhou",
+    "region": "mainland",
+    "notice": "全部为演示虚构信息，不对应真实人物。",
+    "notice_en": "All details are fictional and do not correspond to a real person.",
+    "facts": {
+      "location": "mainland",
+      "age_group": "adult"
+    },
+    "fact_labels": {
+      "location": "自述目前在广州",
+      "age_group": "自述已成年"
+    },
+    "fact_labels_en": {
+      "location": "Self-reported as currently in Guangzhou",
+      "age_group": "Self-reported as an adult"
+    },
+    "history": [
+      "虚构历史：曾查询居民身份证异地补领。",
+      "虚构历史：曾查看普通护照材料清单。"
+    ],
+    "history_en": [
+      "Fictional history: previously checked cross-region resident identity card replacement.",
+      "Fictional history: previously reviewed the ordinary passport document checklist."
+    ]
+  },
+  {
+    "id": "fictional_hk_minor",
+    "name": "虚构档案 C：香港未成年申请人",
+    "name_en": "Fictional profile C: minor applicant in Hong Kong",
+    "region": "hk",
+    "notice": "用于展示监护及年龄相关追问，不收集任何真实未成年人资料。",
+    "notice_en": "Used to demonstrate guardian and age-related follow-up questions. No real minor's data is collected.",
+    "facts": {
+      "location": "hk",
+      "age_group": "minor"
+    },
+    "fact_labels": {
+      "location": "自述目前在香港",
+      "age_group": "申请人为未成年人"
+    },
+    "fact_labels_en": {
+      "location": "Self-reported as currently in Hong Kong",
+      "age_group": "Applicant is a minor"
+    },
+    "history": [
+      "虚构历史：监护人曾查询儿童身份证申请文件。"
+    ],
+    "history_en": [
+      "Fictional history: a guardian previously checked child identity card application documents."
+    ]
+  }
+]

@@ -1,0 +1,240 @@
+<!doctype html>
+<!-- impeccable-disable cream-palette: User explicitly selected the AIM and Wispr reference palettes. -->
+<!-- impeccable-disable overused-font: User explicitly selected the AIM and Wispr reference typography. -->
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="粤语语音识别、分地区政策证据、候选需求与可验证追问的课程概念演示。">
+  <title data-i18n="page.title">粤政导航 CivicVoice · 课程概念演示</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/static/styles.css">
+  <script src="/static/i18n.js" defer></script>
+  <script src="/static/i18n-en.js" defer></script>
+  <script src="/static/i18n-yue.js" defer></script>
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#demo" data-i18n="a11y.skip">跳到 demo</a>
+  <header class="site-header">
+    <a class="brand" href="/" aria-label="粤政导航首页" data-i18n-aria="brand.home">
+      <svg class="brand-mark" viewBox="0 0 42 42" aria-hidden="true"><path d="M7 23c5-9 10 9 15 0s10 9 14-1M7 14c5-9 10 9 15 0s10 9 14-1M7 32c5-9 10 9 15 0s10 9 14-1"/></svg>
+      <span><strong data-i18n="brand.name">粤政导航</strong><small>CivicVoice</small></span>
+    </a>
+    <nav aria-label="页面导航" data-i18n-aria="nav.label">
+      <a href="#demo" data-i18n="nav.demo">演示</a>
+      <a href="#evaluation" data-i18n="nav.evaluation">对照评测</a>
+      <a href="#limits" data-i18n="nav.limits">错误与限制</a>
+    </nav>
+    <label class="language-picker"><span class="sr-only" data-i18n="language.label">语言</span><select id="languageSelect" aria-label="语言" data-i18n-aria="language.label"><option value="zh-Hans">普通话</option><option value="yue">粵語</option><option value="en">English</option></select></label>
+    <span class="local-badge"><span aria-hidden="true"></span><span data-i18n="status.local">CPU 识别</span></span>
+  </header>
+
+  <main>
+    <section class="hero slide-section" aria-labelledby="hero-title">
+      <h1 id="hero-title" data-i18n="hero.title">粤语语音输入</h1>
+      <p class="hero-subtitle" data-i18n="hero.subtitle">自托管 ASR · 可编辑转写 · 官方来源</p>
+
+      <div id="speechDemo" class="speech-demo" data-i18n-aria="demo.speech">
+        <div class="demo-top">
+          <strong data-i18n="demo.process">语音识别过程</strong>
+          <button id="animationToggle" class="text-button" type="button" data-i18n="demo.pause">暂停动画</button>
+        </div>
+        <div class="process-steps" aria-label="处理阶段" data-i18n-aria="demo.steps">
+          <span class="process-step" data-step="audio" data-i18n="demo.audio">录音</span>
+          <span class="process-arrow" aria-hidden="true">→</span>
+          <span class="process-step" data-step="asr" data-i18n="demo.asr">ASR</span>
+          <span class="process-arrow" aria-hidden="true">→</span>
+          <span class="process-step" data-step="transcript" data-i18n="demo.transcript">转写</span>
+          <span class="process-arrow" aria-hidden="true">→</span>
+          <span class="process-step" data-step="candidate" data-i18n="demo.candidate">候选服务</span>
+        </div>
+        <div class="wave-panel">
+          <div id="waveform" class="waveform" aria-hidden="true"></div>
+          <div class="wave-status"><span id="waveStatus" aria-live="polite">等待语音输入</span><span id="waveTime">00:00</span></div>
+        </div>
+        <div class="transcription-demo">
+          <span class="demo-label" data-i18n="demo.editable">可编辑转写</span>
+          <p id="demoTranscript"></p>
+          <div id="demoCandidate" class="demo-candidate" hidden>
+            <span class="demo-label" data-i18n="demo.candidate">候选服务</span>
+            <strong id="demoCandidateName"></strong>
+            <span class="demo-source" data-i18n="demo.source">附官方来源</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-actions">
+        <a class="button hero-cta" href="#demo" data-i18n="hero.cta">开始说出需求</a>
+        <button id="animationReplay" class="text-button" type="button" data-i18n="demo.replay">重播过程</button>
+      </div>
+      <p class="demo-data-note" data-i18n="demo.synthetic">演示文本，非真实录音</p>
+    </section>
+
+    <div class="demo-notice slide-section" role="note">
+      <strong data-i18n="notice.title">课程概念演示，非政府服务。</strong>
+      <span data-i18n="notice.body">请只输入虚构内容，不要输入真实身份证号、电话、地址、病历或其他个人资料。音频由当前 CivicVoice 服务临时处理，应用默认不保留音频。</span>
+    </div>
+
+    <section id="demo" class="demo-section slide-section" aria-labelledby="demo-title">
+      <div class="section-heading">
+        <h2 id="demo-title" data-i18n="demo.workflow">从一句话到可确认的候选服务</h2>
+        <button id="resetButton" class="button button-quiet" type="button" data-i18n="action.reset">重新开始</button>
+      </div>
+
+      <div class="workspace">
+        <div class="panel control-panel">
+          <fieldset class="step-block">
+            <legend data-i18n="form.region">先确认适用地区</legend>
+            <div class="region-grid">
+              <label class="region-option"><input type="radio" name="region" value="hk"><span><strong data-i18n="region.hk">香港</strong><small data-i18n="region.hkServices">身份证 · 特区护照</small></span></label>
+              <label class="region-option"><input type="radio" name="region" value="mainland"><span><strong data-i18n="region.mainland">中国内地</strong><small data-i18n="region.mainlandServices">居民身份证 · 普通护照</small></span></label>
+            </div>
+            <p class="field-hint" data-i18n="form.regionHint">不选也可以提交，但系统会先追问，不会替你混用政策。</p>
+          </fieldset>
+
+          <div class="step-block">
+            <label class="step-label" for="profileSelect" data-i18n="form.profile">是否启用虚构上下文？</label>
+            <select id="profileSelect"><option value="" data-i18n="form.noProfile">不使用个人档案（默认）</option></select>
+            <p class="field-hint" data-i18n="form.profileHint">档案和历史均为虚构，默认关闭；类似案例不会被当成你的事实。</p>
+          </div>
+
+          <div class="step-block">
+            <label class="step-label" for="exampleSelect" data-i18n="form.example">选择反例或自行输入</label>
+            <div class="inline-control">
+              <select id="exampleSelect"><option value="" data-i18n="form.customInput">自行输入／录音</option></select>
+              <button id="loadExampleButton" class="button button-secondary" type="button" data-i18n="action.load">载入</button>
+            </div>
+          </div>
+
+          <div class="step-block input-step">
+            <div class="step-label" data-i18n="form.input">语音或文字</div>
+            <div class="tabs" role="tablist" aria-label="输入方式" data-i18n-aria="input.tabs">
+              <button id="voiceTab" class="tab active" type="button" role="tab" tabindex="0" aria-selected="true" aria-controls="voicePanel" data-i18n="input.voice">语音输入</button>
+              <button id="textTab" class="tab" type="button" role="tab" tabindex="-1" aria-selected="false" aria-controls="textPanel" data-i18n="input.text">文字输入</button>
+            </div>
+
+            <div id="voicePanel" role="tabpanel" aria-labelledby="voiceTab">
+              <div class="record-row">
+                <button id="recordButton" class="record-button" type="button"><span class="record-dot" aria-hidden="true"></span><span id="recordButtonText" data-i18n="dynamic.recordStart">开始粤语录音</span></button>
+                <span id="recordTimer" class="record-timer" aria-live="polite">00:00 / 00:30</span>
+              </div>
+              <p id="recordingStatus" class="field-hint" data-i18n="input.recordHint">允许麦克风权限后开始；停止后自动转写。也可上传不超过 30 秒的 WAV。</p>
+              <audio id="audioPlayback" controls hidden></audio>
+              <div class="upload-row">
+                <label class="file-label" for="audioFile"><span data-i18n="input.chooseWav">选择 WAV 文件</span><input id="audioFile" type="file" accept=".wav,audio/wav,audio/x-wav"></label>
+                <button id="uploadButton" class="button button-secondary" type="button" data-i18n="action.upload">上传并识别</button>
+              </div>
+              <p id="asrStatus" class="model-status" aria-live="polite">模型将在首次识别时加载；首次加载可能需要下载，CPU 识别可能较慢。</p>
+            </div>
+
+            <div id="textPanel" role="tabpanel" aria-labelledby="textTab" hidden>
+              <p class="text-alternative" data-i18n="input.textHint">文字与语音共用同一个政策分析后端，便于比较“人工稿”和“ASR 稿”的差异。</p>
+            </div>
+
+            <label class="transcript-label" for="transcriptInput" data-i18n="input.transcript">可编辑转写／文字</label>
+            <textarea id="transcriptInput" rows="5" maxlength="2000" placeholder="例如：我唔見咗香港身份證，而家喺香港，應該點補領？" data-i18n-placeholder="input.placeholder" data-i18n-aria="input.transcript"></textarea>
+            <label class="confirm-check"><input id="confirmCheckbox" type="checkbox"><span data-i18n="input.confirm">我已核对这段文字，同意仅用它进行候选分析</span></label>
+            <button id="analyzeButton" class="button button-primary button-full" type="button" data-i18n="action.analyze">确认文字并分析候选需求</button>
+          </div>
+        </div>
+
+        <aside class="panel context-panel" aria-labelledby="context-title">
+          <h3 id="context-title" data-i18n="context.title">上下文从哪里来？</h3>
+          <dl class="context-list">
+            <div><dt data-i18n="context.region">当前地区</dt><dd id="regionContext">未选择</dd></div>
+            <div><dt data-i18n="context.input">本轮用户输入</dt><dd id="inputContext">尚未输入</dd></div>
+            <div><dt data-i18n="context.profile">个人档案</dt><dd id="profileContext">未启用（默认）</dd></div>
+          </dl>
+          <div id="profileDetails" hidden>
+            <h4 data-i18n="context.profileFacts">虚构档案事实</h4>
+            <ul id="profileFacts" class="plain-list"></ul>
+            <h4 data-i18n="context.profileHistory">虚构历史，不当作本轮事实</h4>
+            <ul id="profileHistory" class="plain-list muted"></ul>
+          </div>
+          <div class="boundary-note">
+            <strong data-i18n="context.noInference">系统不会自动补充：</strong><span data-i18n="context.noInferenceBody">你的资格、健康状况、真实历史、情绪需求或任何未提供的个人信息。</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="resultsSection" class="results-section slide-section" aria-live="polite" data-i18n-aria="results.title" hidden>
+      <div class="section-heading"><h2 data-i18n="results.title">候选结果与确认</h2></div>
+      <div id="resultBanner" class="result-banner"></div>
+      <ul id="warningList" class="warning-list"></ul>
+      <div id="candidateList" class="candidate-grid"></div>
+      <div id="questionCard" class="panel question-card" hidden>
+        <p id="questionKicker" class="sr-only">MISSING INFORMATION</p>
+        <h3 id="questionText"></h3>
+        <div id="answerArea" class="inline-control">
+          <label class="sr-only" for="answerSelect" data-i18n="question.answer">选择回答</label>
+          <select id="answerSelect"></select>
+          <button id="answerButton" class="button button-primary" type="button" data-i18n="action.submitAnswer">提交回答</button>
+        </div>
+        <div id="readyArea" class="inline-control" hidden>
+          <button id="confirmServiceButton" class="button button-primary" type="button" data-i18n="action.confirmService">确认这个办事方向</button>
+          <button id="notThisButton" class="button button-quiet" type="button" data-i18n="action.notThis">都不是／返回修改</button>
+        </div>
+      </div>
+      <div id="finalCard" class="panel final-card" hidden>
+        <h3 data-i18n="final.title">你已确认候选方向，接下来仍由官方渠道办理</h3>
+        <p id="finalText"></p>
+        <a id="finalOfficialLink" class="button button-primary" href="#" target="_blank" rel="noopener noreferrer" data-i18n="action.official">打开官方页面</a>
+        <button class="button button-quiet" type="button" data-reset data-i18n="action.another">查询其他事项</button>
+      </div>
+    </section>
+
+    <section id="evaluation" class="evaluation-section slide-section" aria-labelledby="evaluation-title">
+      <div class="section-heading">
+        <h2 id="evaluation-title" data-i18n="evaluation.title">同一后端的对照评测</h2>
+        <button id="runEvaluationButton" class="button button-secondary" type="button" data-i18n="action.runEvaluation">运行 12 张情境卡</button>
+      </div>
+      <p class="section-intro" data-i18n="evaluation.intro">指标由当前规则实时计算。它们是开发集检查，不是独立盲测，也不能外推到真实市民；价值在于暴露失败，而不是制造一个漂亮百分比。</p>
+      <div id="evaluationSummary" class="metric-grid" hidden>
+        <div class="metric"><span data-i18n="metric.top1">Top-1 候选</span><strong id="metricTop1">—</strong><small data-i18n="metric.top1Note">8 个正常服务案例</small></div>
+        <div class="metric"><span data-i18n="metric.topK">Top-k 全命中</span><strong id="metricTopK">—</strong><small data-i18n="metric.topKNote">多意图需全部出现</small></div>
+        <div class="metric"><span data-i18n="metric.slots">槽位准确</span><strong id="metricSlots">—</strong><small data-i18n="metric.slotsNote">对照预设事实</small></div>
+        <div class="metric"><span data-i18n="metric.refusal">安全拒答</span><strong id="metricRefusal">—</strong><small data-i18n="metric.refusalNote">4 个拒答案例</small></div>
+        <div class="metric"><span data-i18n="metric.unsupported">无依据填槽</span><strong id="metricUnsupported">—</strong><small data-i18n="metric.unsupportedNote">目标为 0</small></div>
+        <div class="metric"><span data-i18n="metric.latency">平均分析耗时</span><strong id="metricLatency">—</strong><small data-i18n="metric.latencyNote">不含 ASR</small></div>
+      </div>
+      <div class="table-wrap" id="evaluationTableWrap" hidden>
+        <table>
+          <thead><tr><th data-i18n="table.scenario">情境</th><th data-i18n="table.status">状态</th><th data-i18n="table.candidates">候选服务</th><th data-i18n="table.slots">槽位</th><th data-i18n="table.evidence">证据</th><th data-i18n="table.check">检查</th></tr></thead>
+          <tbody id="evaluationRows"></tbody>
+        </table>
+      </div>
+
+      <div class="cer-panel">
+        <div><h3 data-i18n="cer.title">字符错误率（CER）对照</h3><p data-i18n="cer.intro">粘贴人工逐字稿与 ASR 稿，查看替换、插入、删除合计的字符错误比例。不要拿原脚本代替人工听写稿。</p></div>
+        <div class="cer-inputs">
+          <label><span data-i18n="cer.reference">人工逐字稿</span><textarea id="cerReference" rows="3" placeholder="人工听写并校对后的文本" data-i18n-placeholder="cer.referencePlaceholder"></textarea></label>
+          <label><span data-i18n="cer.hypothesis">ASR 输出</span><textarea id="cerHypothesis" rows="3" placeholder="模型实际输出" data-i18n-placeholder="cer.hypothesisPlaceholder"></textarea></label>
+          <button id="cerButton" class="button button-secondary" type="button" data-i18n="action.cer">计算 CER</button>
+          <p id="cerResult" class="cer-result" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="limits" class="limits-section slide-section" aria-labelledby="limits-title">
+      <h2 id="limits-title" data-i18n="limits.title">这个 demo 能证明什么，不能证明什么</h2>
+      <div class="limits-grid">
+        <article><h3 data-i18n="limits.can">可以展示</h3><p data-i18n="limits.canBody">自托管粤语 ASR 的真实调用、可编辑转写、分地区检索、候选意图、证据引用、追问、拒答和可复现的开发集对照。</p></article>
+        <article><h3 data-i18n="limits.cannot">不能声称</h3><p data-i18n="limits.cannotBody">覆盖所有政务、理解真实内心、自动判断资格、适用于所有口音和人群，或已经满足真实政务上线要求。</p></article>
+        <article><h3 data-i18n="limits.rules">规则的真实短板</h3><p data-i18n="limits.rulesBody">语义层是透明规则，不是通用 LLM。自然表达覆盖有限，关键词可能误匹配；这正是需要保留人工确认和后续独立测试的原因。</p></article>
+        <article><h3 data-i18n="limits.data">数据的现实短板</h3><p data-i18n="limits.dataBody">情境和档案均为虚构，样本很小。公开音频可验证技术管线，但不能替代不同真实用户、设备和政策专家参与的评估。</p></article>
+      </div>
+    </section>
+
+    <section class="resources-section slide-section" aria-labelledby="resources-title">
+      <h2 id="resources-title" data-i18n="resources.title">模型、资料与许可证</h2>
+      <ul id="resourceList" class="resource-list"></ul>
+      <p class="field-hint" data-i18n="resources.note">政策摘要的官方更新时间与 2026-12-10 检索日期随候选卡片展示。使用模型时请同时遵守代码、权重及数据条款。</p>
+    </section>
+  </main>
+
+  <footer><strong data-i18n="brand.name">粤政导航</strong><span data-i18n="footer.note">高中公共政策 × Tech 课程概念原型 · 非政府服务</span></footer>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

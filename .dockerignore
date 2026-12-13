@@ -1,0 +1,10 @@
+.git
+.tools
+.venv
+.cache
+.impeccable
+.env
+.env.*
+**/__pycache__
+*.pyc
+*.log
